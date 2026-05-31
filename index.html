@@ -16,6 +16,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+  }
+  #bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.5;
   }
   .page {
     width: 100%;
@@ -42,8 +51,9 @@
   .clock-date { font-size: 14px; color: #666; letter-spacing: 0.2px; }
 
   .spotify-card {
-    background: #161616;
-    border: 0.5px solid #2a2a2a;
+    background: rgba(22, 22, 22, 0.75);
+    backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.08);
     border-radius: 14px;
     padding: 16px 18px;
     min-width: 240px;
@@ -95,8 +105,9 @@
 
   .search-bar {
     display: flex; align-items: center; gap: 12px;
-    background: #161616;
-    border: 0.5px solid #2a2a2a;
+    background: rgba(22, 22, 22, 0.75);
+    backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.08);
     border-radius: 12px;
     padding: 13px 18px;
     transition: border-color 0.15s;
@@ -118,15 +129,16 @@
   }
   .games-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .game-btn {
-    background: #161616;
-    border: 0.5px solid #2a2a2a;
+    background: rgba(22, 22, 22, 0.75);
+    backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.08);
     border-radius: 12px;
     padding: 18px 14px;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     cursor: pointer; text-decoration: none;
     transition: border-color 0.15s, background 0.15s, transform 0.15s;
   }
-  .game-btn:hover { background: #1c1c1c; border-color: #3a3a3a; transform: translateY(-2px); }
+  .game-btn:hover { background: rgba(30,30,30,0.85); border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
   .game-icon {
     width: 42px; height: 42px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
@@ -141,20 +153,24 @@
 
   .bottom-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .quick-link {
-    background: #161616;
-    border: 0.5px solid #2a2a2a;
+    background: rgba(22, 22, 22, 0.75);
+    backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.08);
     border-radius: 8px;
     padding: 8px 14px;
-    font-size: 12px; color: #777;
+    font-size: 12px; color: #aaa;
     text-decoration: none;
     display: flex; align-items: center; gap: 7px;
     transition: color 0.15s, border-color 0.15s;
   }
-  .quick-link:hover { color: #f0f0f0; border-color: #3a3a3a; }
+  .quick-link:hover { color: #f0f0f0; border-color: rgba(255,255,255,0.2); }
   .quick-link svg { width: 14px; height: 14px; }
 </style>
 </head>
 <body>
+<video id="bg-video" autoplay muted loop playsinline>
+  <source src="mahoraga-wheel-of-adaptation_1920x1080.mp4" type="video/mp4">
+</video>
 <div class="page">
 
   <!-- Saat + Spotify -->
